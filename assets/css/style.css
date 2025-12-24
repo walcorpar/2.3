@@ -1,0 +1,99 @@
+
+.layout-sidebar ul {
+  display:none; /*  */
+}
+
+.grid-container {
+    display: flex; /* Usamos flexbox para centrar elementos individuales en móvil */
+    flex-direction: column;
+    align-items: center; 
+    gap: 20px;
+    padding: 20px;
+}
+
+.layout-header {
+  grid-area: header;
+  background-color: #E9ECEF; /* Gris claro que se ve en la imagen */
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra el texto "Ordenar Por" y el select */
+}
+
+.layout-sidebar { 
+  grid-area: sidebar;
+  background-color: #005696;
+}
+
+.layout-sidebar div {
+  color: #FDFDFD;
+  text-decoration: solid white;
+  text-align: center;
+}
+
+.layout-sidebar ul {
+  list-style: none;
+  text-decoration: none;
+  line-height: 2.5;
+  padding: 0;
+}
+
+.layout-main    { 
+  grid-area: main;
+  background-color: #F8F9FA;
+  align-content: center;
+}
+
+.layout-footer  { 
+  grid-area: footer;
+  background-color: blue; 
+  color: #FDFDFD; 
+  text-align: center;
+ }
+
+  .layout-grid {
+    display: grid;
+    grid-template-areas:
+      "sidebar" /* El sidebar ocupa la primera columna, el header la segunda */
+      "header"
+      "main"   /* El sidebar sigue en la primera, el contenido en la segunda */
+      "footer"; /* El sidebar llega hasta abajo, el footer queda a la derecha */
+    grid-template-rows: auto 1fr auto; /* Header y footer se ajustan al contenido, main crece */
+    min-height: 100vh; /* Cambiado de 60vh a 100vh para que ocupe toda la pantalla */
+  }
+
+.menu-hamburguesa {
+  display: grid;
+  color: white;
+  font-size: 24px;
+}
+
+@media (min-width: 768px) {  
+
+  .layout-sidebar ul {
+  display:grid; /*  */
+}
+
+.menu-hamburguesa {
+  display: none;
+}
+
+
+  .layout-grid {
+    display: grid;
+    grid-template-areas:
+      "sidebar header" /* El sidebar ocupa la primera columna, el header la segunda */
+      "sidebar main"   /* El sidebar sigue en la primera, el contenido en la segunda */
+      "footer main"; /* El sidebar llega hasta abajo, el footer queda a la derecha */
+    grid-template-columns: 220px 1fr; /* Mantiene el ancho fijo para el sidebar */
+    grid-template-rows: auto 1fr auto; /* Header y footer se ajustan al contenido, main crece */
+    min-height: 100vh; /* Cambiado de 60vh a 100vh para que ocupe toda la pantalla */
+  }
+
+  .grid-container{
+    padding: 1%;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    row-gap: 10px;
+  }
+}
